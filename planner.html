@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор плана и раскладки паркета — Фактура Паркета</title>
+  <meta name="description" content="Нарисуйте помещения, уточните реальные размеры стен и выберите раскладку паркета отдельно для каждой комнаты.">
+  <link rel="canonical" href="https://faktura-parketa.ru/planner.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/planner.css?v=5.82">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+  <div class="topline"><div class="container"><span>Конструктор плана / Beta 5</span><span>Эскиз → размеры → паркет → PDF</span></div></div>
+  <header class="site-header"><div class="container"><a class="brand" href="index.html"><span>Фактура</span> Паркета<small>project flooring partner</small></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button><nav class="nav" id="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a class="active" href="planner.html">Планировщик</a><a href="ukladka.html">Укладка</a><a href="restavraciya.html">Реставрация</a><a href="price.html">Цены</a><a href="contacts.html">Контакты</a></nav></div></header>
+
+  <main id="content">
+    <section class="planner-intro"><div class="container"><div><span class="eyebrow">Draw · Measure · Layout</span><h1>Нарисуйте план</h1></div><p>Сначала поставьте углы комнат как на бумаге. Затем впишите реальные размеры — схема перестроится автоматически.</p></div></section>
+
+    <section class="planner-workspace" aria-label="Конструктор плана и раскладки">
+      <div class="container planner-shell">
+        <form class="planner-controls" id="planner-form">
+          <nav class="stepper" aria-label="Этапы создания плана">
+            <button type="button" data-step="1" aria-current="step"><span>1</span><b>Рисуем</b></button>
+            <button type="button" data-step="2"><span>2</span><b>Размеры</b></button>
+            <button type="button" data-step="3"><span>3</span><b>Паркет</b></button>
+            <button type="button" data-step="4"><span>4</span><b>Лист</b></button>
+          </nav>
+          <div class="control-step reset-row"><button class="button button-secondary button-wide" type="button" id="reset-planner">Сбросить план</button><div class="history-actions" role="group" aria-label="История действий"><button class="button button-secondary" type="button" id="undo-action" title="Cmd/Ctrl+Z" disabled>← Отменить</button><button class="button button-secondary" type="button" id="redo-action" title="Cmd/Ctrl+Shift+Z или Ctrl+Y" disabled>Повторить →</button></div><div class="project-file-actions" role="group" aria-label="Файл и ссылка проекта"><button class="button button-secondary" type="button" id="export-project">Скачать проект</button><button class="button button-secondary" type="button" id="import-project">Открыть проект</button><button class="button button-secondary project-share-button" type="button" id="share-project">Скопировать ссылку</button><input id="import-project-file" type="file" accept="application/json,.json" hidden></div><p class="autosave-status" id="autosave-status" role="status" aria-live="polite">Автосохранение включено</p></div>
+
+          <section class="control-step" data-step-panel="1">
+            <div class="step-copy"><span>Шаг 1 из 4</span><h2>Нарисуйте комнаты</h2><p>Нажимайте на плане в местах углов. Чтобы закрыть комнату, нажмите на первую точку.</p></div>
+            <div class="room-tabs" id="sketch-room-tabs" aria-label="Помещения"></div>
+            <label>Название<input id="room-name" value="Комната 1" maxlength="40"></label>
+            <button class="button button-wide room-add-button" type="button" id="new-room">+ Помещение</button>
+            <div class="compact-actions"><button type="button" id="undo-point" title="Можно также нажать Backspace">Удалить последнюю точку</button><button type="button" id="delete-room">Удалить комнату</button></div>
+            <button class="button button-secondary button-wide" id="load-sketch-example" type="button">Показать пример квартиры</button>
+            <div class="step-actions"><span></span><button class="button button-primary" type="button" data-next-step="2">Уточнить размеры</button></div>
+          </section>
+
+          <section class="control-step" data-step-panel="2" hidden>
+            <div class="step-copy"><span>Шаг 2 из 4</span><h2>Введите реальные размеры</h2><p>Введите длины или перетащите любую точку прямо на плане. Общие углы связанных помещений двигаются вместе.</p></div>
+            <div class="room-tabs" id="measure-room-tabs" aria-label="Помещения"></div>
+            <div class="dimension-wall-list" id="dimension-wall-list"></div>
+            <p class="dimension-status" id="dimension-status" aria-live="polite"></p>
+            <section class="plan-audit" id="plan-audit" aria-labelledby="plan-audit-title">
+              <div class="plan-audit-head"><div><strong id="plan-audit-title">Автопроверка плана</strong><span id="plan-audit-summary">Проверяем геометрию…</span></div><button type="button" id="run-plan-audit">Проверить</button></div>
+              <div class="plan-audit-list" id="plan-audit-list" aria-live="polite"></div>
+            </section>
+            <div class="step-actions"><button class="button button-secondary" type="button" data-next-step="1">Назад</button><button class="button button-primary" type="button" data-next-step="3">Выбрать паркет</button></div>
+          </section>
+
+          <section class="control-step" data-step-panel="3" hidden>
+            <div class="step-copy"><span>Шаг 3 из 4</span><h2>Поле укладки</h2><p>По умолчанию один рисунок непрерывно проходит через все помещения и дверные проёмы.</p></div>
+            <div class="layout-mode-control"><span>Поле укладки</span><div role="group" aria-label="Режим поля укладки"><button type="button" data-layout-mode="continuous" aria-pressed="true">Единое по связанным</button><button type="button" data-layout-mode="rooms" aria-pressed="false">По помещениям</button></div><small id="layout-mode-hint">Связанные помещения объединены, отдельные настраиваются независимо.</small></div>
+            <div class="room-tabs" id="pattern-room-tabs" aria-label="Помещения"></div>
+            <div class="pattern-choices" aria-label="Тип раскладки">
+              <button type="button" data-pattern="english"><i class="pattern-swatch swatch-english"></i><span>Английская ёлка</span></button>
+              <button type="button" data-pattern="french"><i class="pattern-swatch swatch-french"></i><span>Французская ёлка</span></button>
+              <button type="button" data-pattern="deck"><i class="pattern-swatch swatch-deck"></i><span>Смещение 1/4</span></button>
+              <button type="button" data-pattern="half"><i class="pattern-swatch swatch-half"></i><span>Смещение 1/2</span></button>
+              <button type="button" data-pattern="third"><i class="pattern-swatch swatch-third"></i><span>Смещение 1/3</span></button>
+              <button type="button" data-pattern="random"><i class="pattern-swatch swatch-random"></i><span>Хаотичная разбежка</span></button>
+              <button type="button" data-pattern="module"><i class="pattern-swatch swatch-module"></i><span>Квадратные модули</span></button>
+            </div>
+            <div class="final-summary board-size-heading"><span id="board-size-label">Размер плашки для выбранной комнаты</span><strong id="board-size-preview">600 × 90 мм</strong></div>
+            <div class="planner-fields">
+              <label id="board-length-field">Длина плашки, мм<input id="board-length" type="number" min="200" max="3000" step="10" value="600"></label>
+              <label id="board-width-field">Ширина плашки, мм<input id="board-width" type="number" min="30" max="500" step="1" value="90"></label>
+              <label id="module-size-field" hidden>Размер квадратного модуля, мм<input id="module-size" type="number" min="200" max="1500" step="5" value="600"></label>
+              <label>Площадь в упаковке, м²<input id="pack-area" type="number" min="0.1" max="20" step="0.01" value="1.80" inputmode="decimal"></label>
+              <div id="french-angle-field" class="french-angle-control" hidden><span>Угол французской ёлки</span><div class="french-angle-presets" role="group" aria-label="Угол французской ёлки"><button type="button" data-french-angle="45" aria-pressed="true">45°</button><button type="button" data-french-angle="60" aria-pressed="false">60°</button><button type="button" data-french-angle="custom" aria-pressed="false">Свой</button></div><label id="french-custom-angle-field" hidden>Свой угол, °<input id="french-angle" type="number" min="30" max="60" step="1" value="45"></label></div>
+            </div>
+            <div class="pattern-angle-control"><span>Направление укладки</span><div class="pattern-angle-presets" role="group" aria-label="Направление укладки"><button type="button" data-pattern-angle="0" aria-pressed="true">0°</button><button type="button" data-pattern-angle="45" aria-pressed="false">45°</button><button type="button" data-pattern-angle="90" aria-pressed="false">90°</button></div></div>
+            <label class="range-label"><span>Точный поворот <output id="angle-output">0°</output></span><input id="pattern-angle" type="range" min="0" max="180" step="5" value="0"></label>
+            <div class="layout-start-control"><div><strong>Начало и направление</strong><span id="layout-start-status">Точка начала не указана</span></div><div><button type="button" id="set-layout-start" aria-pressed="false">Указать на плане</button><button type="button" id="clear-layout-start" disabled>Убрать знак</button></div></div>
+            <div class="layout-optimizer"><div><strong>Автоподбор смещения</strong><span>Ищет варианты без маленьких подрезок</span></div><button type="button" id="optimize-layout">Найти 3 варианта</button><div id="layout-optimization-options" class="layout-optimization-options" aria-live="polite"></div></div>
+            <div class="compact-actions"><button type="button" id="center-pattern">По центру</button><button type="button" id="apply-pattern-all">Применить ко всем</button></div>
+            <div class="measure-controls"><button type="button" id="measure-tool" aria-pressed="false">Линейка</button><output id="measure-output" aria-live="polite">— мм</output><button type="button" id="clear-measure" disabled>Сбросить</button></div>
+            <div class="measure-unit-toggle" role="group" aria-label="Единицы измерения линейки"><span>Единицы</span><button type="button" data-measure-unit="mm" aria-pressed="true">мм</button><button type="button" data-measure-unit="cm" aria-pressed="false">см</button></div>
+            <div class="cut-control"><div class="cut-control-head"><button type="button" id="cut-control-toggle" aria-pressed="false">Контроль подрезок · выкл</button><label>Минимум, мм<input id="cut-minimum" type="number" min="30" max="500" step="10" value="150" disabled></label></div><p id="cut-control-summary" aria-live="polite">Каждая плашка строится отдельно. Включите контроль, чтобы найти маленькие обрезанные фрагменты.</p></div>
+            <p class="control-note">Трекпад: два пальца двигают холст, щипок меняет масштаб. На смартфоне работают те же жесты. Для мыши можно включить «Руку», удерживать пробел или среднюю кнопку. Линейка измеряет строго под 90° от стены.</p>
+            <div class="step-actions"><button class="button button-secondary" type="button" data-next-step="2">Назад</button><button class="button button-primary" type="button" data-next-step="4">Собрать лист</button></div>
+          </section>
+
+          <section class="control-step" data-step-panel="4" hidden>
+            <div class="step-copy"><span>Шаг 4 из 4</span><h2>План готов</h2><p>Проверьте помещения, площади и раскладку. Печать автоматически соберётся на одном или нескольких листах A4.</p></div>
+            <label>Примечание<textarea id="plan-notes" rows="4">Размеры проверить по месту перед началом работ.</textarea></label>
+            <div class="final-summary"><span id="final-room-count">0 помещений</span><strong id="final-area">0,00 м²</strong></div>
+            <div class="final-material" id="final-material" aria-live="polite"></div>
+            <div class="step-actions"><button class="button button-secondary" type="button" data-next-step="3">Назад</button><button class="button button-primary" id="print-planner" type="button">Сохранить PDF</button></div>
+          </section>
+        </form>
+
+        <article class="planner-stage" data-current-step="1" aria-label="Рабочий план">
+          <header class="sheet-heading"><div><span>Фактура Паркета</span><strong id="sheet-title">Схематический план</strong></div><small id="sheet-date"></small></header>
+          <div class="sheet-summary"><div><span>Помещений</span><strong id="room-count">0</strong></div><div><span>Общая площадь</span><strong id="total-area">0,00 м²</strong></div><div><span>Этап</span><strong id="stage-name">Рисуем</strong></div></div>
+          <div class="sheet-body">
+            <div class="drawing-column">
+              <div class="drawing-toolbar"><span id="drawing-hint">Нажимайте на сетку, чтобы ставить углы</span><span><i></i> выбранный объект</span></div>
+              <div class="drawing-wrap">
+                <nav class="canvas-stepper" aria-label="Этапы создания плана на холсте">
+                  <button type="button" data-step="1" aria-current="step"><span>1</span><b>Рисуем</b></button>
+                  <button type="button" data-step="2"><span>2</span><b>Размеры</b></button>
+                  <button type="button" data-step="3"><span>3</span><b>Паркет</b></button>
+                  <button type="button" data-step="4"><span>4</span><b>Лист</b></button>
+                </nav>
+                <div class="canvas-room-actions"><button class="snap-toggle is-active" type="button" id="snap-angle" aria-pressed="true">Привязка 45° · вкл</button><button class="canvas-split-room" type="button" id="split-room" aria-pressed="false">Разделить</button><button class="canvas-add-room" type="button" id="new-room-canvas">+ Помещение</button><button class="canvas-history-action" type="button" id="canvas-undo-action" disabled>Отменить</button><button class="canvas-history-action" type="button" id="canvas-redo-action" disabled>Повторить</button></div>
+                <div class="zoom-controls" aria-label="Масштаб и положение плана"><button type="button" id="pan-tool" class="pan-tool" aria-pressed="false">Рука</button><button type="button" id="zoom-out" aria-label="Уменьшить">−</button><output id="zoom-level" aria-live="polite">100%</output><button type="button" id="zoom-in" aria-label="Приблизить">+</button><button type="button" id="zoom-fit">Весь план</button></div>
+                <svg id="floor-drawing" viewBox="0 0 10000 7000" role="img" aria-label="Интерактивный план помещений" aria-describedby="drawing-desc">
+                  <desc id="drawing-desc">Интерактивная схема помещений и раскладки паркета.</desc>
+                  <defs><pattern id="draft-grid" width="500" height="500" patternUnits="userSpaceOnUse"><path d="M500 0H0V500" class="grid-major" fill="none" stroke="#24313a" stroke-width="0.7" opacity="0.12" vector-effect="non-scaling-stroke"></path><path d="M100 0V500M200 0V500M300 0V500M400 0V500M0 100H500M0 200H500M0 300H500M0 400H500" class="grid-minor" fill="none" stroke="#24313a" stroke-width="0.35" opacity="0.055" vector-effect="non-scaling-stroke"></path></pattern><g id="dynamic-patterns"></g></defs>
+                  <rect id="grid-background" x="0" y="0" width="10000" height="7000" fill="url(#draft-grid)"></rect>
+                  <g id="room-fill-layer"></g><g id="floor-layer"></g><g id="layout-start-layer"></g><g id="wall-layer"></g><g id="door-layer"></g><g id="cut-control-layer"></g><g id="dimension-layer"></g><g id="room-label-layer"></g><g id="draft-layer"></g><g id="handle-layer"></g><g id="measure-layer"></g>
+                </svg>
+                <div class="canvas-empty" id="canvas-empty"><strong>Нажмите в любом месте</strong><span>Это будет первый угол комнаты</span></div>
+              </div>
+              <div class="sheet-notes"><strong>Примечание</strong><p id="sheet-notes-text">Размеры проверить по месту перед началом работ.</p></div>
+            </div>
+            <aside class="sheet-sidebar">
+              <section><h2>Раскладки</h2><div id="pattern-legend"></div></section>
+              <section><h2>Экспликация</h2><table><thead><tr><th>№</th><th>Помещение</th><th>м²</th></tr></thead><tbody id="room-schedule"></tbody><tfoot><tr><td colspan="2">Итого</td><td id="schedule-total">0,00</td></tr></tfoot></table></section>
+              <section><h2>Материал</h2><div id="material-schedule" class="material-schedule"></div></section>
+            </aside>
+          </div>
+          <footer class="drawing-stamp"><div><span>Лист</span><strong>План раскладки</strong></div><div><span>Масштаб</span><strong id="print-scale-label">Автоматический</strong></div><div><span>Единицы</span><strong>мм</strong></div><div><span>Статус</span><strong>Эскиз</strong></div></footer>
+          <section class="print-appendix" id="print-appendix" aria-label="Ведомости проекта">
+            <header><div><span>Фактура Паркета</span><h2>Ведомости проекта</h2></div><small id="print-appendix-date"></small></header>
+            <div class="print-appendix-grid"><section><h3>Экспликация помещений</h3><div id="print-appendix-rooms"></div></section><section><h3>Расчёт материалов</h3><div id="print-appendix-materials"></div></section></div>
+            <p>Расчёт является предварительным. Размеры, количество упаковок и возможность повторного использования подрезок необходимо проверить перед заказом материала.</p>
+          </section>
+        </article>
+        <nav class="mobile-wizard" aria-label="Мобильный мастер">
+          <button type="button" id="mobile-wizard-prev" aria-label="Отменить последнее действие">← Отменить</button>
+          <button type="button" id="mobile-wizard-focus" aria-label="Перейти к настройкам текущего шага"><span id="mobile-wizard-progress">Шаг 1 из 4</span><strong id="mobile-wizard-focus-label">Настройки</strong></button>
+          <button type="button" id="mobile-wizard-next" aria-label="Повторить отменённое действие">Повторить →</button>
+        </nav>
+      </div>
+    </section>
+    <dialog class="geometry-editor" id="geometry-editor" aria-labelledby="geometry-editor-title">
+      <form id="geometry-editor-form">
+        <div class="geometry-editor-head"><div><span id="geometry-editor-kicker">Выбранный элемент</span><h2 id="geometry-editor-title">Изменить размер</h2></div><button type="button" id="geometry-editor-close" aria-label="Закрыть">×</button></div>
+        <label><span id="geometry-editor-label">Значение</span><input id="geometry-editor-value" type="number" min="1" step="1" inputmode="decimal" required></label>
+        <div class="geometry-door-settings" id="geometry-door-settings" hidden>
+          <label class="door-switch"><input id="geometry-door-enabled" type="checkbox"><span>Добавить дверной проём</span></label>
+          <div id="geometry-door-options" class="geometry-door-options" hidden>
+            <label>От начала стены, мм<input id="geometry-door-offset" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Ширина проёма, мм<input id="geometry-door-width" type="number" min="1" step="1" inputmode="numeric"></label>
+            <label>Петли<select id="geometry-door-hinge"><option value="start">В начале проёма</option><option value="end">В конце проёма</option></select></label>
+            <label>Открывание<select id="geometry-door-swing"><option value="inside">Внутрь помещения</option><option value="outside">Наружу</option></select></label>
+            <label>Линия стыка<select id="geometry-door-joint-mode"><option value="center">По центру стены</option><option value="inside">2,5 см внутрь</option><option value="outside">2,5 см наружу</option><option value="custom">Своё значение</option></select></label>
+            <label id="geometry-door-joint-custom" hidden>Смещение стыка, см<input id="geometry-door-joint-offset" type="number" min="-100" max="100" step="0.1" inputmode="decimal"><small>Плюс — внутрь, минус — наружу</small></label>
+          </div>
+        </div>
+        <div class="geometry-extra-walls" id="geometry-extra-walls" hidden>
+          <div class="geometry-extra-walls-head"><div><strong>Дополнительные стены</strong><small>Ниши, выступы и стены под шкаф</small></div><button type="button" id="geometry-add-extra-wall">+ Стена</button></div>
+          <div id="geometry-extra-wall-list" class="geometry-extra-wall-list"></div>
+        </div>
+        <div class="geometry-editor-actions"><button class="button button-secondary" type="button" id="geometry-editor-cancel">Отмена</button><button class="button button-primary" type="submit">Применить</button></div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span>Фактура</span> Паркета</a><p>Паркетные решения для дизайнеров и частных интерьеров Санкт-Петербурга.</p></div><div><h3>Направления</h3><ul><li><a href="ukladka.html">Укладка</a></li><li><a href="restavraciya.html">Реставрация</a></li><li><a href="price.html">Цены</a></li></ul></div><div><h3>Документы</h3><ul><li><a href="privacy.html">Политика данных</a></li><li><a href="legal.html">Владелец сайта</a></li></ul></div></div><p class="copyright">© <span data-year></span> «Фактура Паркета» / планировщик beta</p></div></footer>
+  <script src="js/main.js"></script><script src="js/planner.js?v=5.82"></script>
+</body>
+</html>
